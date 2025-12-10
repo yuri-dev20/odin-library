@@ -74,6 +74,11 @@ input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
 }
 
+input[type="number"] {
+  -moz-appearance: textfield;
+  margin: 0;
+}
+
 .container {
     max-width: 900px;
     padding: 0 auto;
