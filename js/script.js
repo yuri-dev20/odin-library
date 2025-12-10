@@ -6,6 +6,8 @@ const bookTitle = document.querySelector("#book-title");
 const bookPages = document.querySelector("#book-pages");
 const addNewBook = document.querySelector("#add-new-book");
 
+const libraryTable = document.querySelector("#library-display");
+
 const library = [];
 let id = 0;
 
@@ -46,9 +48,33 @@ function addBookToLibrary() {
 
     const newBook = new Book(id += 1, author, title, pages, uuid);
 
-    console.table(newBook);
-
     library.push(newBook);
+    showBooks();
+}
 
-    console.log(library);
+function displayBook(id, author, title, pages) {
+    const newRow = document.createElement("tr");
+    const tdDeleteBtn = document.createElement("td");
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "X";
+    deleteBtn.classList.add("cancel-btn");
+    tdDeleteBtn.appendChild(deleteBtn);
+
+    newRow.innerHTML = `
+        <td>${id}</td>
+        <td>${author}</td>
+        <td>${title}</td>
+        <td>${pages}</td>
+    `;
+
+    newRow.appendChild(tdDeleteBtn);
+
+    libraryTable.appendChild(newRow);
+}
+
+function showBooks() {
+    library.forEach(book => {
+        displayBook(book.id, book.author, book.title, book.pages);       
+    });
 }
