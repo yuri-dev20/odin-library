@@ -10,7 +10,32 @@
 </head>
 <body>
     
-    <h1>Small Library</h1>
+    <div class="container">
+        <table>
+            <caption>Small Library</caption>
+            
+            <tr>
+                <th>ID</th>
+                <th>AUTHOR</th>
+                <th>TITLE</th>
+                <th>PAGE NUMBER</th>
+                <th>
+                    <button id="add-btn">ADD BOOK</button>
+                </th>
+            </tr>
+
+        </table>
+    </div>
+
+    <dialog id="add-book-dialog">
+        <h2>Add a book to Library</h2>
+        <form>
+            <input type="text" id="book-author">
+            <input type="text" id="book-title">
+            <input type="number" id="book-pages" min="1">
+            <button id="add-new-book">Add new book</button>
+        </form>
+    </dialog>
 
     <script src="js/script.js"></script>
 </body>
