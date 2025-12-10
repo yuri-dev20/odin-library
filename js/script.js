@@ -53,6 +53,7 @@ function addBookToLibrary() {
 }
 
 function displayBook(id, author, title, pages) {
+    const tBody = document.querySelector(".books");
     const newRow = document.createElement("tr");
     const tdDeleteBtn = document.createElement("td");
 
@@ -69,12 +70,27 @@ function displayBook(id, author, title, pages) {
     `;
 
     newRow.appendChild(tdDeleteBtn);
-
-    libraryTable.appendChild(newRow);
+    tBody.appendChild(newRow);
+    libraryTable.appendChild(tBody);
 }
 
 function showBooks() {
+    const tBody = document.querySelector(".books");
+    tBody.innerHTML = "";
     library.forEach(book => {
-        displayBook(book.id, book.author, book.title, book.pages);       
+        displayBook(book.id, book.author, book.title, book.pages);     
     });
+
+    const deleteBtn = document.querySelectorAll(".cancel-btn");
+
+    deleteBtn.forEach(btn => {
+            btn.addEventListener("click", (e) => {
+            /* 
+                e.target -> button
+                e.target.parentElement -> td
+                e.target.parentElement.parentElement -> tr
+            */
+            e.target.parentElement.parentElement.remove();
+        })
+    })
 }
