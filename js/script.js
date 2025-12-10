@@ -8,7 +8,7 @@ const addNewBook = document.querySelector("#add-new-book");
 
 const libraryTable = document.querySelector("#library-display");
 
-const library = [];
+let library = [];
 let id = 0;
 
 showAddBook.addEventListener("click", showNewBookDialog);
@@ -38,11 +38,16 @@ function Book(id, author, title, pages, uuid) {
     this.title = title;
     this.pages = pages;
     this.uuid = uuid;
+    this.status = false;
+}
+
+Book.prototype.changeStatus = function() {
+    this.status = !this.status;
 }
 
 function addBookToLibrary() {
     const author = bookAuthor.value;
-    const title = bookAuthor.value;
+    const title = bookTitle.value;
     const pages = bookPages.value;
     const uuid = crypto.randomUUID();
 
@@ -52,24 +57,46 @@ function addBookToLibrary() {
     showBooks();
 }
 
-function displayBook(id, author, title, pages) {
+function displayBook(id, author, title, pages, status) {
     const tBody = document.querySelector(".books");
     const newRow = document.createElement("tr");
-    const tdDeleteBtn = document.createElement("td");
+    const newBookId = document.createElement("td");
+    const newBookAuthor = document.createElement("td");
+    const newBookTitle = document.createElement("td");
+    const newBookPages = document.createElement("td");
+    const bookStatus = document.createElement("td");
 
+    newBookId.setAttribute("data-book-id", id);
+    newBookId.textContent = id;
+    newRow.appendChild(newBookId);
+
+    newBookAuthor.textContent = author;
+    newRow.appendChild(newBookAuthor);
+
+    newBookTitle.textContent = title;
+    newRow.appendChild(newBookTitle);
+
+    newBookPages.textContent = pages;
+    newRow.appendChild(newBookPages);
+
+    bookStatus.classList.add("status", "not-finished");
+    bookStatus.textContent = "Not Finished";
+    newRow.appendChild(bookStatus);
+
+    const tdStatusBtn = document.createElement("td");
+    const statusBtn = document.createElement("button");
+    statusBtn.textContent = "Change book status";
+    statusBtn.classList.add("status-btn");
+    tdStatusBtn.appendChild(statusBtn);
+    newRow.appendChild(tdStatusBtn);
+
+    const tdDeleteBtn = document.createElement("td");
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "X";
     deleteBtn.classList.add("cancel-btn");
     tdDeleteBtn.appendChild(deleteBtn);
-
-    newRow.innerHTML = `
-        <td>${id}</td>
-        <td>${author}</td>
-        <td>${title}</td>
-        <td>${pages}</td>
-    `;
-
     newRow.appendChild(tdDeleteBtn);
+
     tBody.appendChild(newRow);
     libraryTable.appendChild(tBody);
 }
@@ -81,16 +108,39 @@ function showBooks() {
         displayBook(book.id, book.author, book.title, book.pages);     
     });
 
-    const deleteBtn = document.querySelectorAll(".cancel-btn");
+    const deleteBtns = document.querySelectorAll(".cancel-btn");
+    const statusBtns = document.querySelectorAll(".status-btn");
 
-    deleteBtn.forEach(btn => {
+    deleteHandle(deleteBtns);
+    statusHandle(statusBtns);
+}
+
+function deleteHandle(deleteBtns) {
+    deleteBtns.forEach(btn => {
             btn.addEventListener("click", (e) => {
-            /* 
-                e.target -> button
-                e.target.parentElement -> td
-                e.target.parentElement.parentElement -> tr
-            */
-            e.target.parentElement.parentElement.remove();
+                /* 
+                    e.target -> button
+                    e.target.parentElement -> td
+                    e.target.parentElement.parentElement -> tr
+                */
+                library = library.filter(book => book.id !== parseInt(e.target.parentElement.parentElement.firstElementChild.dataset.bookId));
+                e.target.parentElement.parentElement.remove();
         })
     })
+}
+
+function statusHandle (statusBtns) {
+    statusBtns.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+                const statusElement = e.target.parentElement.parentElement;
+                const statusCell = statusElement.querySelector(".status");
+
+                let book = library.find(book => book.id === parseInt(statusElement.firstElementChild.dataset.bookId));
+                book.changeStatus();
+            
+                statusCell.textContent = book.status ? "Finished" : "Not Finished";
+                statusCell.classList.toggle("finished", book.status);
+                statusCell.classList.toggle("not-finished", !book.status);
+        });
+    });
 }

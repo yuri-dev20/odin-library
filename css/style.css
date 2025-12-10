@@ -94,6 +94,17 @@ input[type="number"] {
     cursor: pointer;
 }
 
+.status-btn {
+    padding: .8rem;
+    border-radius: 10px;
+    width: fit-content;
+    border: none;
+    background-color: rgba(246, 246, 81, 0.815);
+    color: rgba(0, 0, 0, 0.822);
+    font-weight: bold;
+    cursor: pointer;
+}
+
 .cancel-btn {
     padding: .2rem;
     border-radius: 100%;
@@ -114,4 +125,12 @@ input[type="number"] {
     font-weight: 700;
     cursor: pointer;
     margin: 10px 0;
+}
+
+.finished {
+    color: rgb(80, 176, 47);
+}
+
+.not-finished {
+    color: rgb(255, 82, 82);
 }
